@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de Privacidade — ytthumb-cli</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.6;
+    color: #222;
+  }
+  h1 { color: #1a1a1a; margin-bottom: 8px; }
+  .updated { color: #666; font-size: 14px; margin-top: 0; }
+  h2 { margin-top: 32px; color: #1a1a1a; }
+  h3 { margin-top: 24px; color: #333; }
+  .footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #eee; font-size: 14px; color: #666; }
+  a { color: #0066cc; }
+</style>
+</head>
+<body>
+
+<h1>Política de Privacidade — ytthumb-cli</h1>
+<p class="updated">Última atualização: 2026-06-12</p>
+
+<h2>1. Sobre este documento</h2>
+<p>
+Esta Política descreve como o aplicativo <strong>ytthumb-cli</strong> — ferramenta interna do
+Instituto Conhecimento Liberta (ICL) para análise editorial do canal ICL Notícias — coleta,
+usa e armazena dados acessados via APIs do YouTube. O app é de uso interno e restrito à
+equipe analítica autorizada.
+</p>
+
+<h2>2. Dados coletados</h2>
+<p>O ytthumb-cli acessa os seguintes dados via APIs oficiais do YouTube:</p>
+
+<h3>Via YouTube Data API v3</h3>
+<ul>
+  <li>Metadados públicos dos vídeos do canal ICL Notícias: título, descrição, data de publicação, ID, playlist, thumbnail URL, duração, tags</li>
+  <li>Informações públicas do canal: nome, ID, snippet</li>
+</ul>
+
+<h3>Via YouTube Analytics API</h3>
+<ul>
+  <li>Métricas agregadas de desempenho dos vídeos do canal ICL Notícias: views, watch time, retention rate, likes, shares, comments, subscribers gained/lost</li>
+  <li>Esses dados são acessíveis apenas com autorização explícita do proprietário do canal</li>
+</ul>
+
+<h3>Via YouTube Reporting API</h3>
+<ul>
+  <li>Relatórios diários agregados de desempenho do canal (CSV gerados pela infraestrutura do Google)</li>
+</ul>
+
+<h3>O que o app NÃO coleta</h3>
+<ul>
+  <li>Dados pessoais identificáveis de espectadores individuais</li>
+  <li>Comentários ou outros conteúdos gerados por usuários</li>
+  <li>Dados de qualquer canal que não seja o ICL Notícias</li>
+  <li>Dados de monetização ou financeiros (mesmo com escopo monetary, dados são usados apenas se autorizado pelo proprietário e em contexto editorial)</li>
+</ul>
+
+<h2>3. Como os dados são usados</h2>
+<p>Os dados coletados são usados exclusivamente para:</p>
+<ul>
+  <li>Geração de relatórios editoriais periódicos internos (quinzenal, mensal)</li>
+  <li>Análise de padrões de retenção e desempenho de vídeos</li>
+  <li>Diagnóstico de oportunidades editoriais e de produção</li>
+  <li>Modelagem estatística para apoiar decisões editoriais</li>
+</ul>
+<p>
+Os dados <strong>não são</strong> compartilhados com terceiros, vendidos ou usados para fins
+comerciais externos à operação editorial do ICL.
+</p>
+
+<h2>4. Onde os dados são armazenados</h2>
+<ul>
+  <li><strong>Localmente</strong> em ambiente de operação controlado da equipe analítica do ICL
+      (banco DuckDB local, arquivos Parquet, relatórios em Markdown).</li>
+  <li><strong>Tokens OAuth</strong> são armazenados localmente em arquivo protegido
+      (<code>secrets/youtube_token.json</code>) e não são compartilhados.</li>
+  <li><strong>Sem armazenamento em nuvem pública</strong> para dados brutos sensíveis.</li>
+  <li>Dashboard interno (Streamlit Cloud) consome apenas parquets agregados, sem expor dados brutos.</li>
+</ul>
+
+<h2>5. Retenção</h2>
+<p>
+Os dados coletados são mantidos pelo período de operação do projeto editorial. O acesso da
+ferramenta pode ser revogado a qualquer momento pelo proprietário do canal ICL Notícias via
+configurações do YouTube Studio. Quando a autorização é revogada, a ferramenta deixa imediatamente
+de coletar dados novos. Dados históricos previamente coletados são mantidos para auditoria e
+continuidade de análise interna, podendo ser excluídos sob solicitação dos administradores.
+</p>
+
+<h2>6. Compartilhamento com terceiros</h2>
+<p>
+Nenhum dado coletado é compartilhado com terceiros. O ICL não comercializa, não distribui e
+não cede acesso aos dados a entidades externas. Apenas a equipe analítica autorizada tem
+acesso ao ambiente operacional do ytthumb-cli.
+</p>
+
+<h2>7. Escopos OAuth solicitados</h2>
+<p>O ytthumb-cli solicita os seguintes escopos via OAuth do Google:</p>
+<ul>
+  <li><code>https://www.googleapis.com/auth/youtube.readonly</code> — leitura de metadados do canal</li>
+  <li><code>https://www.googleapis.com/auth/yt-analytics.readonly</code> — leitura de métricas Analytics</li>
+  <li><code>https://www.googleapis.com/auth/yt-analytics-monetary.readonly</code> — leitura de métricas Analytics incluindo monetárias (usada para auditoria interna do canal)</li>
+</ul>
+<p>
+Apenas <strong>permissões de leitura</strong> são solicitadas. O aplicativo não tem
+permissão de modificar, publicar, deletar ou alterar conteúdo no canal.
+</p>
+
+<h2>8. Direitos do proprietário do canal</h2>
+<p>O proprietário do canal ICL Notícias pode, a qualquer momento:</p>
+<ul>
+  <li>Revogar autorização do ytthumb-cli em
+      <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a></li>
+  <li>Solicitar exclusão dos dados coletados via contato direto com a equipe analítica</li>
+  <li>Auditar quais dados foram coletados em qualquer momento</li>
+</ul>
+
+<h2>9. Segurança</h2>
+<p>
+Tokens OAuth e dados coletados são armazenados em ambiente operacional controlado.
+O acesso é restrito à operadora autorizada. Boas práticas adotadas:
+</p>
+<ul>
+  <li>Tokens não são commitados em controle de versão</li>
+  <li>Arquivos de credenciais excluídos do <code>.gitignore</code></li>
+  <li>Pipeline operacional documentado (CLAUDE.md no repositório do projeto)</li>
+  <li>Sem ingestão de comentários ou dados pessoais identificáveis (regra de governança no projeto)</li>
+</ul>
+
+<h2>10. Contato</h2>
+<p>
+Equipe analítica do ICL: <a href="mailto:analytics.jornalismo@gmail.com">analytics.jornalismo@gmail.com</a>
+</p>
+<p>
+Solicitações de auditoria, exclusão de dados ou esclarecimentos podem ser enviados ao endereço acima.
+</p>
+
+<h2>11. Alterações nesta política</h2>
+<p>
+Esta política pode ser atualizada conforme o uso do ytthumb-cli evolua. Mudanças significativas
+serão refletidas no campo "Última atualização" no topo deste documento.
+</p>
+
+<div class="footer">
+ytthumb-cli — Uso interno editorial &middot; Instituto Conhecimento Liberta &middot;
+<a href="index.html">Home</a> &middot;
+<a href="terms.html">Termos de Uso</a>
+</div>
+
+</body>
+</html>
